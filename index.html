@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="UniBank — a free, student-built bank of university past question papers. Search by course, department and semester."
+    />
+    <meta property="og:title" content="UniBank — University question bank" />
+    <meta property="og:description" content="Find and share past exam papers in seconds." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="UniBank" />
+    <title>UniBank — University question bank</title>
+    <script>
+      // Apply saved theme/motion preference before first paint to avoid a flash.
+      (function () {
+        try {
+          var d = document.documentElement;
+          var t = localStorage.getItem('vb:theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          d.setAttribute('data-theme', t);
+          if (localStorage.getItem('vb:lang') === 'bn') d.setAttribute('lang', 'bn');
+          if (localStorage.getItem('vb:motion') === 'off') d.setAttribute('data-motion', 'off');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

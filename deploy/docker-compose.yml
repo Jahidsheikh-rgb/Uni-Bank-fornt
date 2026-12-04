@@ -1,0 +1,54 @@
+# One-box deployment: Caddy (HTTPS + static site) → API → MongoDB.
+# 1) cp deploy/.env.example deploy/.env   and fill it in
+# 2) npm run build                         (creates ./dist)
+# 3) docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    volumes: [mongo-data:/data/db]
+    # No "ports:" on purpose — the database is reachable only from this compose network.
+
+  api:
+    build: ../server
+    restart: unless-stopped
+    depends_on: [mongo]
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongo:27017/unibank?authSource=admin
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID}
+      CORS_ORIGINS: https://${SITE_DOMAIN}
+      TRUST_PROXY: "1"
+      REQUIRE_EMAIL_OTP: "true"
+      SMTP_URL: ${SMTP_URL}
+      MAIL_FROM: ${MAIL_FROM}
+      OTP_SECRET: ${OTP_SECRET}
+      STATS_TZ: Asia/Dhaka
+      MAX_FILE_MB: "100"
+      WEB_CONCURRENCY: "0"   # one API process per CPU core
+      FIREBASE_SERVICE_ACCOUNT_B64: ${FIREBASE_SERVICE_ACCOUNT_B64}
+      AI_BASE_URL: ${AI_BASE_URL}
+      AI_MODEL: ${AI_MODEL}
+      AI_API_KEY: ${AI_API_KEY}
+    volumes: [uploads:/data/uploads]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+      FIREBASE_AUTH_DOMAIN: ${FIREBASE_AUTH_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../dist:/srv/www:ro
+      - caddy-data:/data
+
+volumes:
+  mongo-data:
+  uploads:
+  caddy-data:

@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by <html data-theme="dark"> (set before first paint). */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Semantic tokens → Tailwind utilities (bg-surface, text-ink, border-line …).
+   `inline` keeps them as live CSS variables so they flip with the theme. */
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", "Nirmala UI", "Kalpurush", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif Bengali", "Nirmala UI", serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --shadow-card: 0 1px 2px rgb(15 31 29 / 0.05), 0 8px 24px -12px rgb(15 31 29 / 0.12);
+  --shadow-pop: 0 12px 40px -12px rgb(15 31 29 / 0.28);
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-scale-in: scale-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  --animate-float: float-y 7s ease-in-out infinite;
+  --animate-float-slow: float-y 10s ease-in-out infinite;
+  --animate-blob: blob 18s ease-in-out infinite;
+  --animate-pop: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  --animate-route: route-in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f4;
+  --surface: #ffffff;
+  --surface-2: #eef2ef;
+  --ink: #0f1f1d;
+  --muted: #4f605d;
+  --line: #dde5e0;
+  --brand: #0f766e;
+  --brand-strong: #115e59;
+  --brand-soft: #e0f2ee;
+  --on-brand: #ffffff;
+  --accent: #b45309;
+  --accent-soft: #fdf0d8;
+  --danger: #b42318;
+  --danger-soft: #fdeceb;
+  --success: #166534;
+  --success-soft: #e2f4e8;
+  --warn: #92400e;
+  --warn-soft: #fef3c7;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1413;
+  --surface: #112220;
+  --surface-2: #17302d;
+  --ink: #e9f2ef;
+  --muted: #9db3ae;
+  --line: #24403c;
+  --brand: #2dd4bf;
+  --brand-strong: #5eead4;
+  --brand-soft: #123a35;
+  --on-brand: #04211d;
+  --accent: #fbbf24;
+  --accent-soft: #3a2d0e;
+  --danger: #fca5a5;
+  --danger-soft: #3b1816;
+  --success: #86efac;
+  --success-soft: #11321d;
+  --warn: #fcd34d;
+  --warn-soft: #3a2d0e;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes route-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+}
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(34px, -22px) scale(1.08); }
+  66% { transform: translate(-24px, 20px) scale(0.94); }
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ripple {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    line-height: 1.6;
+  }
+  /* Bangla glyphs have tall ascenders/matras — give them room. */
+  html[lang="bn"] body { line-height: 1.8; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--brand); color: var(--on-brand); }
+  button, [role="button"], a, label, select, summary { touch-action: manipulation; }
+}
+
+/* Respect the OS setting, and the in-app Settings → Animations: Off switch. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Scroll-reveal: elements fade/slide in once as they enter the viewport (see <Reveal>). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+.reveal.in { opacity: 1; transform: none; }
+.no-js-reveal .reveal { opacity: 1; transform: none; }
+
+/* Tactile cards */
+.lift { transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s, border-color 0.2s; }
+.lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); }
+.press { transition: transform 0.12s; }
+.press:active { transform: scale(0.97); }
+
+/* Safe areas for notched phones */
+.safe-b { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+.safe-x { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Decorative hero backdrop: soft colour fields + faint grid, no image requests. */
+.hero-bg {
+  background:
+    radial-gradient(60rem 28rem at 12% -10%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 60%),
+    radial-gradient(40rem 22rem at 100% 0%, color-mix(in srgb, #f59e0b 18%, transparent), transparent 60%),
+    linear-gradient(var(--bg), var(--bg));
+  position: relative;
+}
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  opacity: 0.55;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, color-mix(in srgb, var(--surface-2) 60%, var(--surface)) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 0.5rem;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+.shake { animation: shake 0.4s; }
